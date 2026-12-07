@@ -5,6 +5,8 @@
 ## Commands
 
 - Dev shell: `nix develop`
+- Format: `nix fmt`
+- Check: `nix flake check` (CI runs this on push and PR)
 
 ## Conventions
 
