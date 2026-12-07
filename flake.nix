@@ -24,12 +24,16 @@
       # `nix fmt` formats the whole tree.
       formatter = forAllSystems (pkgs: pkgs.nixfmt-tree);
 
-      # `nix flake check` fails if a Nix file is not formatted.
+      # `nix flake check` fails if a file is not formatted. It runs the same formatter as `nix fmt`.
       checks = forAllSystems (pkgs: {
-        format = pkgs.runCommand "check-format" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
-          find ${self} -name '*.nix' -exec nixfmt --check {} +
-          touch $out
-        '';
+        format =
+          pkgs.runCommand "check-format"
+            { nativeBuildInputs = [ self.formatter.${pkgs.stdenv.hostPlatform.system} ]; }
+            ''
+              cp -r ${self} src && chmod -R +w src && cd src
+              HOME=$TMPDIR treefmt --ci --tree-root .
+              touch $out
+            '';
       });
     };
 }
