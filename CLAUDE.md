@@ -1,3 +1,5 @@
+> This repo is a template. The placeholders are intentional. Delete this note in a new project.
+
 # <project>
 
 <What this repo is, in one sentence.>
@@ -14,6 +16,7 @@
 
 ## Rules
 
+- Before you finish a change, run `nix fmt` and `nix flake check`.
 - Commit only when asked.
 - Use Conventional Commits: `type(scope): summary`.
 - After a change, update the docs it touches. Leave other sections alone.
