@@ -8,6 +8,7 @@
 nix develop      # dev shell
 nix fmt          # format
 nix flake check  # run checks
+just audit       # UI checks (uicheck)
 ```
 
 ## Use this template

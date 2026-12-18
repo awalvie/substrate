@@ -9,6 +9,7 @@
 - Dev shell: `nix develop`
 - Format: `nix fmt`
 - Check: `nix flake check` (CI runs this on push and PR)
+- UI work: run `just audit`; bugs that are universal go into uicheck's `CATALOG.md` with a check.
 
 ## Conventions
 

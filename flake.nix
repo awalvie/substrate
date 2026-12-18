@@ -17,7 +17,7 @@
     {
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = [ ];
+          packages = [ pkgs.just ];
         };
       });
 
