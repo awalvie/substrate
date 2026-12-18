@@ -5,7 +5,9 @@ uicheck := env("UICHECK", "path:/home/awalvie/code/lamp/uicheck")
 audit:
     #!/usr/bin/env bash
     set -euo pipefail
-    nix run {{uicheck}}#static -- .
+    rc=0
+    nix run {{uicheck}}#static -- . || rc=1
     if [ -f uicheck.json ] && grep -q '"urls"' uicheck.json && grep -q '"server"' uicheck.json; then
-        nix run {{uicheck}}#audit -- uicheck.json
+        nix run {{uicheck}}#audit -- uicheck.json || rc=1
     fi
+    exit $rc
